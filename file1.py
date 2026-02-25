@@ -30,7 +30,19 @@ class professeur :
             "email": self.email
         }
         return dictprof
+    
+    @staticmethod
+    def fromdict(self,dict):
+        p=professeur(dict["nom"],dict["prenom"],dict["salaire"])
+        p.tel=dict["tel"]
+        p.specialite=dict["specialite"]
+        p.anciennete=dict["anciennete"]
+        p.etat_familial=dict["etat_familial"]
+        p.dateNaissance=dict["dateNaissance"]
+        p.adresse=dict["adresse"]
+        p.email=dict["email"]
 
+               
     def enregistrer(self):
         with open(f"prof{self.nom}_{self.prenom}.json" , "w" ) as f:
             json.dump(self.todict(), f , indent=4)
